@@ -41,3 +41,13 @@ web-portfolio/.env.local
 # Logs
 *.log
 logs/
+
+# Editor AI rules (.github/workflows stays tracked for CI)
+.github/instructions/
+
+# SSH keys
+*.key
+*.key.pub
+
+# Local scratch notes
+current_work/
