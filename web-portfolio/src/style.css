@@ -1,0 +1,170 @@
+:root {
+    --bg: #000;
+    --fg: #bdbdbd;
+    --fg-strong: #fff;
+    --dim: #8a8a8a;
+    --rule: #262626;
+    --border: #404040;
+    --indent: 7ch;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    font-size: 16px;
+    line-height: 1.65;
+}
+
+.page {
+    max-width: 80ch;
+    margin: 0 auto;
+    padding: clamp(20px, 6vw, 72px) clamp(16px, 5vw, 72px);
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.running {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--dim);
+}
+
+footer.running {
+    border-top: 1px solid var(--rule);
+    padding-top: 12px;
+}
+
+section {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+h2 {
+    margin: 0;
+    font-size: inherit;
+    font-weight: 600;
+    color: var(--fg-strong);
+}
+
+.body {
+    margin: 0;
+    padding-left: var(--indent);
+}
+
+h1.body {
+    font-size: inherit;
+    font-weight: 400;
+}
+
+section > .body + .body {
+    margin-top: 12px;
+}
+
+/* SYNOPSIS */
+.synopsis {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 20px;
+    row-gap: 8px;
+}
+
+code {
+    font-family: inherit;
+    font-weight: 600;
+    color: var(--fg-strong);
+    overflow-wrap: anywhere;
+}
+
+.copy {
+    min-height: 44px;
+    padding: 0 16px;
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 0;
+    color: var(--fg);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.copy:hover {
+    border-color: var(--fg-strong);
+    color: var(--fg-strong);
+}
+
+.copy:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--fg-strong);
+    outline-offset: 2px;
+}
+
+/* INTERACTIVE COMMANDS */
+.keys {
+    display: grid;
+    grid-template-columns: 5ch minmax(0, 1fr);
+    column-gap: 2ch;
+    row-gap: 2px;
+}
+
+.keys dt {
+    font-weight: 600;
+    color: var(--fg-strong);
+    white-space: nowrap;
+}
+
+.keys dd {
+    margin: 0;
+}
+
+/* SEE ALSO */
+a {
+    color: var(--fg-strong);
+    text-decoration: underline;
+    text-decoration-color: #525252;
+    text-underline-offset: 3px;
+}
+
+a:hover {
+    text-decoration-color: var(--fg-strong);
+}
+
+/* Phones: tighter indent, single running-header field, bigger link targets */
+@media (max-width: 640px) {
+    :root {
+        --indent: 2ch;
+    }
+
+    body {
+        font-size: 15px;
+    }
+
+    .page {
+        gap: 24px;
+    }
+
+    .wide-only {
+        display: none;
+    }
+
+    a {
+        display: inline-block;
+        padding: 10px 0;
+    }
+}

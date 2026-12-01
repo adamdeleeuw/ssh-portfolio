@@ -4,31 +4,95 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#000000" />
 
-  <!-- SEO Meta Tags -->
+  <title>Adam de Leeuw — Computer Engineering Student @ UBC</title>
   <meta name="description"
-    content="Skip the browser. SSH into Adam's portfolio for a unique terminal experience showcasing systems programming projects." />
-  <meta name="keywords" content="SSH, portfolio, terminal, TUI, systems programming, developer" />
+    content="Adam de Leeuw, computer engineering student at UBC. My portfolio runs as a terminal app over SSH: ssh portfolio.adamdeleeuw.ca" />
   <meta name="author" content="Adam de Leeuw" />
+  <link rel="canonical" href="https://adamdeleeuw.ca/" />
 
-  <!-- Open Graph / Social Media -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Adam's SSH Portfolio" />
-  <meta property="og:description" content="Skip the browser. SSH into my portfolio for a unique terminal experience." />
-  <meta property="og:url" content="https://your-domain.com" />
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content="Adam de Leeuw — Computer Engineering Student @ UBC" />
+  <meta property="og:description" content="My portfolio runs over SSH: ssh portfolio.adamdeleeuw.ca" />
+  <meta property="og:url" content="https://adamdeleeuw.ca/" />
+  <meta name="twitter:card" content="summary" />
 
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Adam's SSH Portfolio" />
-  <meta name="twitter:description"
-    content="Skip the browser. SSH into my portfolio for a unique terminal experience." />
-
-  <title>Adam's SSH Portfolio - A Terminal Experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/style.css" />
 </head>
 
 <body>
-  <div id="root"></div>
-  <script type="module" src="/src/main.jsx"></script>
+  <main class="page">
+    <header class="running">
+      <span>ADELEEUW(1)</span>
+      <span class="wide-only">Portfolio Manual</span>
+      <span class="wide-only">ADELEEUW(1)</span>
+    </header>
+
+    <section>
+      <h2>NAME</h2>
+      <h1 class="body">Adam de Leeuw - Computer Engineering Student @ UBC</h1>
+    </section>
+
+    <section>
+      <h2>SYNOPSIS</h2>
+      <div class="body synopsis">
+        <code id="ssh-command">ssh portfolio.adamdeleeuw.ca</code>
+        <button type="button" class="copy" id="copy" aria-live="polite">copy</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>DESCRIPTION</h2>
+      <p class="body">An interactive portfolio served over SSH, written in Go. Run the command above in any terminal.
+        This web page only points to it.</p>
+    </section>
+
+    <section>
+      <h2>INTERACTIVE COMMANDS</h2>
+      <p class="body">These keys work inside the terminal UI once you're connected. They do nothing on this page.</p>
+      <dl class="body keys">
+        <dt>h l</dt>
+        <dd>previous / next tab (also Tab, ← →)</dd>
+        <dt>j k</dt>
+        <dd>scroll down / up (also ↓ ↑)</dd>
+        <dt>d u</dt>
+        <dd>page down / up</dd>
+        <dt>g G</dt>
+        <dd>jump to top / bottom</dd>
+        <dt>?</dt>
+        <dd>toggle the help bar</dd>
+        <dt>q</dt>
+        <dd>quit</dd>
+      </dl>
+    </section>
+
+    <section>
+      <h2>SEE ALSO</h2>
+      <p class="body">
+        <a href="https://github.com/adamdeleeuw" rel="me">github</a>(1),
+        <a href="https://www.linkedin.com/in/adamjdl/" rel="me">linkedin</a>(1)
+      </p>
+    </section>
+
+    <section>
+      <h2>BUGS</h2>
+      <p class="body">This page and the terminal version are being rewritten. Some of what you read over SSH is out of
+        date.</p>
+    </section>
+
+    <footer class="running">
+      <span>portfolio</span>
+      <span>%BUILD_DATE%</span>
+      <span class="wide-only">ADELEEUW(1)</span>
+    </footer>
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
 </body>
 
 </html>
