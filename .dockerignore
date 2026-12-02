@@ -15,3 +15,6 @@ DEPLOYMENT.md
 # Exclude web project (if present)
 web-portfolio/node_modules/
 web-portfolio/dist/
+
+# Docs and screenshots (not needed in the image)
+docs/
