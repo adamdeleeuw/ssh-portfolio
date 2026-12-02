@@ -37,10 +37,10 @@ func (m Model) View() string {
 		m.renderHeader(),
 		"",
 		m.renderTabBar(),
-		m.renderRule(ColorBorder),
+		m.renderRule(),
 		"",
 		body,
-		m.renderRule(ColorRule),
+		m.renderRule(),
 		m.renderStatusBar(),
 	}
 
@@ -81,13 +81,10 @@ func (m Model) renderTabBar() string {
 
 /**
  * Renders a full-width horizontal rule.
- * @param color - Rule color
  * @return Styled rule string
  */
-func (m Model) renderRule(color string) string {
-	return lipgloss.NewStyle().
-		Foreground(lipgloss.Color(color)).
-		Render(strings.Repeat("─", m.innerWidth()))
+func (m Model) renderRule() string {
+	return dimStyle.Render(strings.Repeat("─", m.innerWidth()))
 }
 
 /**
@@ -133,7 +130,7 @@ func (m Model) renderHelp() string {
 	for _, k := range helpKeys {
 		lines = append(lines, "       "+
 			strongStyle.Width(7).Render(k.keys)+
-			textStyle.Render(k.desc))
+			k.desc)
 	}
 	return lipgloss.NewStyle().
 		Height(m.viewport.Height).

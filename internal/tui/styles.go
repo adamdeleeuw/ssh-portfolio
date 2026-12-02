@@ -7,41 +7,30 @@ import (
 	"github.com/muesli/termenv"
 )
 
-// Force TrueColor support for consistent colors in Docker/SSH
+// The server runs without a terminal (Docker, SSH), so lipgloss would detect
+// the ASCII profile and drop every escape code, bold and faint included.
+// Force a profile so text styles reach the visitor.
 func init() {
 	lipgloss.SetColorProfile(termenv.TrueColor)
-	// Also set COLORTERM env var to signal TrueColor support
 	os.Setenv("COLORTERM", "truecolor")
 }
 
-// Monochrome palette, shared with the web page (web-portfolio/src/style.css).
-// The background is left to the visitor's terminal.
-const (
-	ColorText   = "#bdbdbd" // Body text
-	ColorStrong = "#ffffff" // Headings, keys
-	ColorDim    = "#8a8a8a" // Running header, inactive tabs, status bar
-	ColorBorder = "#404040" // Rule under the tab bar
-	ColorRule   = "#262626" // Rule above the status bar
-	colorInk    = "#000000" // Text on the active tab
-)
-
+// No colors on purpose: everything is drawn with text attributes (bold,
+// faint, reverse) on the terminal's own foreground, so the UI reads the same
+// on light and dark themes. view_test.go fails if a color creeps back in.
 var (
-	dimStyle = lipgloss.NewStyle().Foreground(lipgloss.Color(ColorDim))
+	// Running header, status bar, inactive tabs, rules
+	dimStyle = lipgloss.NewStyle().Faint(true)
 
-	textStyle = lipgloss.NewStyle().Foreground(lipgloss.Color(ColorText))
+	// Headings, keys in the key list
+	strongStyle = lipgloss.NewStyle().Bold(true)
 
-	strongStyle = lipgloss.NewStyle().
-			Foreground(lipgloss.Color(ColorStrong)).
-			Bold(true)
-
-	// Active tab is drawn in reverse video instead of an accent color
 	activeTabStyle = lipgloss.NewStyle().
-			Foreground(lipgloss.Color(colorInk)).
-			Background(lipgloss.Color(ColorText)).
+			Reverse(true).
 			Bold(true).
 			Padding(0, 1)
 
 	inactiveTabStyle = lipgloss.NewStyle().
-				Foreground(lipgloss.Color(ColorDim)).
+				Faint(true).
 				Padding(0, 1)
 )

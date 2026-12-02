@@ -3,6 +3,8 @@ package content
 import (
 	"os"
 	"path/filepath"
+	"regexp"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -102,3 +104,36 @@ func TestLoadTabs_Tidy(t *testing.T) {
 		}
 	}
 }
+
+/**
+ * Tests the markdown style sets no colors, only text attributes, so content
+ * reads on light and dark terminals alike. Covers every element the style
+ * configures.
+ */
+func TestLoadTabs_NoColors(t *testing.T) {
+	tempDir := t.TempDir()
+	md := "# Heading\n\nText with *emphasis*, **strong**, `code` and a [link](https://example.com).\n\n" +
+		"- item\n\n1. first\n\n---\n\n```\ncode block\n```\n"
+	if err := os.WriteFile(filepath.Join(tempDir, "welcome.md"), []byte(md), 0644); err != nil {
+		t.Fatal(err)
+	}
+
+	tabs, err := LoadTabs(tempDir)
+	if err != nil {
+		t.Fatalf("LoadTabs failed: %v", err)
+	}
+
+	sgr := regexp.MustCompile(`\x1b\[([0-9;:]*)m`)
+	for _, match := range sgr.FindAllStringSubmatch(tabs[0].Content, -1) {
+		for _, p := range strings.FieldsFunc(match[1], func(r rune) bool { return r == ';' || r == ':' }) {
+			n, err := strconv.Atoi(p)
+			if err != nil {
+				continue
+			}
+			if (n >= 30 && n <= 48 && n != 39) || (n >= 90 && n <= 97) || (n >= 100 && n <= 107) {
+				t.Fatalf("rendered markdown uses a color: %q", match[0])
+			}
+		}
+	}
+}
+

@@ -7,14 +7,12 @@
 
 A unique SSH-based portfolio with a beautiful TUI interface built with Go, Bubble Tea, and Lip Gloss.
 
-> **NOTE:** I HIGHLY recommend using a dark terminal theme. If your terminal is light-themed, the dark TUI I made will be forced to a light theme that is very unpleasant. I will fix this in the future.
-
 ## Project Overview
 
 Instead of a traditional website, this portfolio is accessed via SSH. Visitors connect to an interactive terminal interface with vim-inspired navigation, featuring:
 
 - Tab-based navigation (Welcome, About, Projects, Future Plans)
-- Monochrome, man-page style TUI that matches the web page
+- Man-page style TUI with no hard-coded colors, so it reads on light and dark terminals
 - Secure, isolated environment
 - Visitor counter and live statistics (coming soon)
 - Interactive guest book (coming soon)

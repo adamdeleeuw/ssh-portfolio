@@ -105,22 +105,19 @@ func tidy(rendered string) string {
 }
 
 /**
- * Builds a monochrome, man-page-like glamour style: bold flush-left
- * headings, body text indented underneath, no syntax colours.
+ * Builds a man-page-like glamour style with no colors: bold flush-left
+ * headings, body text indented underneath, faint for secondary text. Text
+ * uses the terminal's own foreground, so it reads on light and dark themes.
  * @return Glamour style configuration
  */
 func manPageStyle() ansi.StyleConfig {
-	text, strong, dim, rule := tui.ColorText, tui.ColorStrong, tui.ColorDim, tui.ColorRule
 	yes := true
 	indent := uint(bodyIndent)
 	zero := uint(0)
 
 	return ansi.StyleConfig{
-		Document: ansi.StyleBlock{
-			StylePrimitive: ansi.StylePrimitive{Color: &text},
-		},
 		Heading: ansi.StyleBlock{
-			StylePrimitive: ansi.StylePrimitive{Color: &strong, Bold: &yes, Upper: &yes},
+			StylePrimitive: ansi.StylePrimitive{Bold: &yes, Upper: &yes},
 		},
 		Paragraph: ansi.StyleBlock{Indent: &indent},
 		List: ansi.StyleList{
@@ -129,14 +126,14 @@ func manPageStyle() ansi.StyleConfig {
 		},
 		Item:        ansi.StylePrimitive{BlockPrefix: "• "},
 		Enumeration: ansi.StylePrimitive{BlockPrefix: ". "},
-		Emph:        ansi.StylePrimitive{Color: &dim},
-		Strong:      ansi.StylePrimitive{Color: &strong, Bold: &yes},
-		Link:        ansi.StylePrimitive{Color: &dim, Underline: &yes},
-		LinkText:    ansi.StylePrimitive{Color: &text, Underline: &yes},
-		Code:        ansi.StyleBlock{StylePrimitive: ansi.StylePrimitive{Color: &strong}},
+		Emph:        ansi.StylePrimitive{Faint: &yes},
+		Strong:      ansi.StylePrimitive{Bold: &yes},
+		Link:        ansi.StylePrimitive{Faint: &yes, Underline: &yes},
+		LinkText:    ansi.StylePrimitive{Underline: &yes},
+		Code:        ansi.StyleBlock{StylePrimitive: ansi.StylePrimitive{Bold: &yes}},
 		CodeBlock: ansi.StyleCodeBlock{
 			StyleBlock: ansi.StyleBlock{Margin: &zero},
 		},
-		HorizontalRule: ansi.StylePrimitive{Color: &rule, Format: "\n" + strings.Repeat("─", 40) + "\n"},
+		HorizontalRule: ansi.StylePrimitive{Faint: &yes, Format: "\n" + strings.Repeat("─", 40) + "\n"},
 	}
 }
