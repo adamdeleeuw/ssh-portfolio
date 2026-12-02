@@ -17,13 +17,32 @@
   <link rel="icon" href="/icon-48.png" type="image/png" sizes="48x48" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-  <!-- Google reads the site name shown in search results from this. -->
+  <!-- Google reads the site name, and who the site is about, from this. -->
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "Adam de Leeuw",
-      "url": "https://adamdeleeuw.ca/"
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "name": "Adam de Leeuw",
+          "url": "https://adamdeleeuw.ca/",
+          "about": { "@id": "https://adamdeleeuw.ca/#me" }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://adamdeleeuw.ca/#me",
+          "name": "Adam de Leeuw",
+          "url": "https://adamdeleeuw.ca/",
+          "affiliation": {
+            "@type": "CollegeOrUniversity",
+            "name": "University of British Columbia"
+          },
+          "sameAs": [
+            "https://github.com/adamdeleeuw",
+            "https://www.linkedin.com/in/adamjdl/"
+          ]
+        }
+      ]
     }
   </script>
 
@@ -32,7 +51,11 @@
   <meta property="og:title" content="Adam de Leeuw — Computer Engineering Student @ UBC" />
   <meta property="og:description" content="My portfolio runs over SSH: ssh portfolio.adamdeleeuw.ca" />
   <meta property="og:url" content="https://adamdeleeuw.ca/" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://adamdeleeuw.ca/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Adam de Leeuw, computer engineering student at UBC. ssh portfolio.adamdeleeuw.ca" />
+  <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -49,7 +72,7 @@
     </header>
 
     <section>
-      <h2>NAME</h2>
+      <p class="label">NAME</p>
       <h1 class="body">Adam de Leeuw - Computer Engineering Student @ UBC</h1>
     </section>
 
@@ -57,7 +80,8 @@
       <h2>SYNOPSIS</h2>
       <div class="body synopsis">
         <code id="ssh-command">ssh portfolio.adamdeleeuw.ca</code>
-        <button type="button" class="copy" id="copy" aria-live="polite">copy</button>
+        <button type="button" class="copy" id="copy" aria-label="Copy SSH command">copy</button>
+        <span class="visually-hidden" id="copy-status" role="status"></span>
       </div>
     </section>
 
