@@ -13,7 +13,7 @@ func TestNewModel(t *testing.T) {
 		{Name: "Tab2", Content: "Content 2"},
 	}
 
-	m := NewModel(tabs, "test-session")
+	m := NewModel(tabs)
 
 	if m.activeTab != 0 {
 		t.Errorf("Expected activeTab 0, got %d", m.activeTab)
@@ -23,11 +23,7 @@ func TestNewModel(t *testing.T) {
 		t.Errorf("Expected 2 tabs, got %d", len(m.tabs))
 	}
 
-	if m.sessionID != "test-session" {
-		t.Errorf("Expected sessionID 'test-session', got %s", m.sessionID)
-	}
-
-	if m.showHelp != true {
-		t.Error("Expected showHelp to be true by default")
+	if m.helpOpen {
+		t.Error("Expected key list to start closed")
 	}
 }

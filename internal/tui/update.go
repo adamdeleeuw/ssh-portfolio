@@ -14,23 +14,25 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	var cmd tea.Cmd
 
 	switch msg := msg.(type) {
-	case splashTimeoutMsg:
-		// Splash screen timer finished
-		m.showSplash = false
-		return m, nil
-
 	case tea.KeyMsg:
-		// Allow any key to skip splash screen
-		if m.showSplash {
-			m.showSplash = false
-			return m, nil
-		}
 		switch msg.String() {
-		// Quit
 		case "q", "ctrl+c":
 			return m, tea.Quit
+		case "?":
+			m.helpOpen = !m.helpOpen
+			return m, nil
+		}
 
-		// Tab navigation (using Tab key for now, gt/gT will be added later for true Vim motions)
+		// While the key list is open, only ?, esc and q do anything
+		if m.helpOpen {
+			if msg.String() == "esc" {
+				m.helpOpen = false
+			}
+			return m, nil
+		}
+
+		switch msg.String() {
+		// Tab navigation
 		case "tab", "l", "right":
 			m.activeTab++
 			if m.activeTab >= len(m.tabs) {
@@ -46,11 +48,7 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			m.updateViewportContent()
 
 		// Scrolling
-		case "j", "down":
-			m.viewport, cmd = m.viewport.Update(msg)
-			return m, cmd
-
-		case "k", "up":
+		case "j", "down", "k", "up":
 			m.viewport, cmd = m.viewport.Update(msg)
 			return m, cmd
 
@@ -65,35 +63,10 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 
 		case "G":
 			m.viewport.GotoBottom()
-
-		// Toggle help
-		case "?":
-			m.showHelp = !m.showHelp
 		}
 
 	case tea.WindowSizeMsg:
-		// Terminal was resized
-		m.width = msg.Width
-		m.height = msg.Height
-
-		if !m.ready {
-			m.ready = true
-		}
-
-		// Recalculate viewport dimensions
-		// Reserve space for: header (3), tabs (3), stats (2), help (2), padding (2)
-		headerHeight := 3
-		tabHeight := 3
-		statsHeight := 2
-		helpHeight := 2
-		if !m.showHelp {
-			helpHeight = 0
-		}
-
-		m.viewport.Width = msg.Width - 4
-		m.viewport.Height = msg.Height - headerHeight - tabHeight - statsHeight - helpHeight - 2
-
-		m.updateViewportContent()
+		m.SetSize(msg.Width, msg.Height)
 	}
 
 	return m, cmd

@@ -100,8 +100,7 @@ func createSessionHandler() ssh.Handler {
 		}
 
 		// Create TUI model
-		sessionID := fmt.Sprintf("%s-%d", sess.User(), time.Now().Unix())
-		model := tui.NewModel(tabs, sessionID)
+		model := tui.NewModel(tabs)
 
 		// Set initial window dimensions before starting program
 		model.SetSize(ptyReq.Window.Width, ptyReq.Window.Height)

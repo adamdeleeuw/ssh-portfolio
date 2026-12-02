@@ -3,7 +3,10 @@ package content
 import (
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
+
+	xansi "github.com/charmbracelet/x/ansi"
 )
 
 /**
@@ -67,5 +70,35 @@ func TestLoadTabs_MissingFiles(t *testing.T) {
 	// Should still return 4 tabs with placeholder content
 	if len(tabs) != 4 {
 		t.Errorf("Expected 4 tabs with placeholders, got %d", len(tabs))
+	}
+}
+
+/**
+ * Tests that rendered content has no blank lines around it and no padding
+ * at the end of lines, so it fits narrow terminals.
+ */
+func TestLoadTabs_Tidy(t *testing.T) {
+	tempDir := t.TempDir()
+	md := "# About\n\nShort line.\n\n```\n   44  Poem line\n```\n"
+	if err := os.WriteFile(filepath.Join(tempDir, "about.md"), []byte(md), 0644); err != nil {
+		t.Fatal(err)
+	}
+
+	tabs, err := LoadTabs(tempDir)
+	if err != nil {
+		t.Fatalf("LoadTabs failed: %v", err)
+	}
+
+	lines := strings.Split(tabs[1].Content, "\n")
+	if got := xansi.Strip(lines[0]); got != "ABOUT" {
+		t.Errorf("first line should be the heading, got %q", got)
+	}
+	if got := xansi.Strip(lines[len(lines)-1]); got != "   44  Poem line" {
+		t.Errorf("last line should be the code block line, got %q", got)
+	}
+	for i, l := range lines {
+		if v := xansi.Strip(l); strings.TrimRight(v, " ") != v {
+			t.Errorf("line %d has trailing padding: %q", i, v)
+		}
 	}
 }

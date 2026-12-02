@@ -1,8 +1,6 @@
 package tui
 
 import (
-	"time"
-
 	"github.com/charmbracelet/bubbles/viewport"
 	tea "github.com/charmbracelet/bubbletea"
 )
@@ -15,54 +13,54 @@ type Tab struct {
 	Content string
 }
 
+// Layout: columns of padding on each side, and the rows the chrome takes up.
+// Top: margin, running header, gap, tab bar, rule, gap (6).
+// Bottom: rule, status bar (2).
+const (
+	padX         = 2
+	chromeHeight = 8
+)
+
 /**
  * Main Bubble Tea model holding application state.
  */
 type Model struct {
-	activeTab  int            // Current tab index (0-3)
-	tabs       []Tab          // All tabs
-	viewport   viewport.Model // Scrollable content area
-	width      int            // Terminal width
-	height     int            // Terminal height
-	ready      bool           // Whether viewport is initialized
-	showHelp   bool           // Show help bar
-	showSplash bool           // Show splash screen animation
-	startTime  time.Time      // Server start time for uptime
-	sessionID  string         // Unique session identifier
+	activeTab int            // Current tab index
+	tabs      []Tab          // All tabs
+	viewport  viewport.Model // Scrollable content area
+	width     int            // Terminal width
+	height    int            // Terminal height
+	ready     bool           // Whether the size is known
+	helpOpen  bool           // Key list shown in place of the content
 }
 
 /**
  * Creates a new TUI model with default state.
  * @param tabs - List of tabs to display
- * @param sessionID - Unique identifier for this session
  * @return Initialized Model
  */
-func NewModel(tabs []Tab, sessionID string) Model {
+func NewModel(tabs []Tab) Model {
 	vp := viewport.New(80, 20)
 	vp.MouseWheelEnabled = false // SSH doesn't support mouse
 
-	return Model{
-		activeTab:  0,
-		tabs:       tabs,
-		viewport:   vp,
-		ready:      false,
-		showHelp:   true,
-		showSplash: true, // Start with splash screen
-		startTime:  time.Now(),
-		sessionID:  sessionID,
+	m := Model{
+		tabs:     tabs,
+		viewport: vp,
 	}
+	m.updateViewportContent()
+	return m
 }
 
 /**
  * Initializes the Bubble Tea program.
- * @return Initial command to start splash timer
+ * @return No initial command
  */
 func (m Model) Init() tea.Cmd {
-	return splashTimer()
+	return nil
 }
 
 /**
- * Sets the window size and initializes the viewport.
+ * Sets the window size and lays out the viewport.
  * This should be called before starting the Bubble Tea program.
  * @param width - Terminal width
  * @param height - Terminal height
@@ -72,33 +70,15 @@ func (m *Model) SetSize(width, height int) {
 	m.height = height
 	m.ready = true
 
-	// Calculate viewport dimensions
-	headerHeight := 3
-	tabHeight := 3
-	statsHeight := 2
-	helpHeight := 2
-	if !m.showHelp {
-		helpHeight = 0
-	}
-
-	m.viewport.Width = width - 4
-	m.viewport.Height = height - headerHeight - tabHeight - statsHeight - helpHeight - 2
-
-	// Set initial content
-	m.updateViewportContent()
+	m.viewport.Width = max(width-2*padX, 0)
+	m.viewport.Height = max(height-chromeHeight, 1)
+	m.viewport.SetYOffset(m.viewport.YOffset) // clamp after a resize
 }
 
 /**
- * Message sent when splash screen timer completes.
+ * Width available inside the side padding.
+ * @return Inner width in columns
  */
-type splashTimeoutMsg struct{}
-
-/**
- * Creates a command that sends a message after the splash duration.
- * @return Command that fires after 2.5 seconds
- */
-func splashTimer() tea.Cmd {
-	return tea.Tick(2500*time.Millisecond, func(t time.Time) tea.Msg {
-		return splashTimeoutMsg{}
-	})
+func (m Model) innerWidth() int {
+	return max(m.width-2*padX, 0)
 }

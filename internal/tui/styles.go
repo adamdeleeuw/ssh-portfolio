@@ -14,57 +14,34 @@ func init() {
 	os.Setenv("COLORTERM", "truecolor")
 }
 
-// Tokyo Night color palette
+// Monochrome palette, shared with the web page (web-portfolio/src/style.css).
+// The background is left to the visitor's terminal.
 const (
-	colorBackground = "#1a1b26"
-
-	colorAccent    = "#7aa2f7" // Headings, active tab
-	colorHighlight = "#bb9af7" // Links, emphasis
-
-	colorBorder = "#414868" // Borders, dividers
-	colorMuted  = "#565f89" // Dim text
+	ColorText   = "#bdbdbd" // Body text
+	ColorStrong = "#ffffff" // Headings, keys
+	ColorDim    = "#8a8a8a" // Running header, inactive tabs, status bar
+	ColorBorder = "#404040" // Rule under the tab bar
+	ColorRule   = "#262626" // Rule above the status bar
+	colorInk    = "#000000" // Text on the active tab
 )
 
 var (
-	// Header style (ASCII art container)
-	headerStyle = lipgloss.NewStyle().
-			Foreground(lipgloss.Color(colorAccent)).
-			Bold(true).
-			Align(lipgloss.Center)
+	dimStyle = lipgloss.NewStyle().Foreground(lipgloss.Color(ColorDim))
 
-	// Tab bar container
-	tabBarStyle = lipgloss.NewStyle().
-			BorderStyle(lipgloss.NormalBorder()).
-			BorderForeground(lipgloss.Color(colorBorder)).
-			BorderBottom(true).
-			Padding(0, 1)
+	textStyle = lipgloss.NewStyle().Foreground(lipgloss.Color(ColorText))
 
-	// Active tab style
+	strongStyle = lipgloss.NewStyle().
+			Foreground(lipgloss.Color(ColorStrong)).
+			Bold(true)
+
+	// Active tab is drawn in reverse video instead of an accent color
 	activeTabStyle = lipgloss.NewStyle().
-			Foreground(lipgloss.Color(colorAccent)).
-			Background(lipgloss.Color(colorBorder)).
+			Foreground(lipgloss.Color(colorInk)).
+			Background(lipgloss.Color(ColorText)).
 			Bold(true).
-			Padding(0, 2)
+			Padding(0, 1)
 
-	// Inactive tab style
 	inactiveTabStyle = lipgloss.NewStyle().
-				Foreground(lipgloss.Color(colorMuted)).
-				Padding(0, 2)
-
-	// Help bar style (bottom)
-	helpBarStyle = lipgloss.NewStyle().
-			Foreground(lipgloss.Color(colorMuted)).
-			Background(lipgloss.Color(colorBackground)).
-			BorderStyle(lipgloss.NormalBorder()).
-			BorderForeground(lipgloss.Color(colorBorder)).
-			BorderTop(true).
-			Padding(0, 1)
-
-	// Stats bar style
-	statsBarStyle = lipgloss.NewStyle().
-			Foreground(lipgloss.Color(colorHighlight)).
-			BorderStyle(lipgloss.NormalBorder()).
-			BorderForeground(lipgloss.Color(colorBorder)).
-			BorderTop(true).
-			Padding(0, 1)
+				Foreground(lipgloss.Color(ColorDim)).
+				Padding(0, 1)
 )

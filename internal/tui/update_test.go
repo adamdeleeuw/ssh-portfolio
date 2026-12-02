@@ -16,9 +16,8 @@ func TestUpdate_TabNavigationForward(t *testing.T) {
 		{Name: "Tab3", Content: "Content 3"},
 	}
 
-	m := NewModel(tabs, "test")
+	m := NewModel(tabs)
 	m.ready = true
-	m.showSplash = false // Disable splash for testing
 
 	// Navigate forward
 	updatedModel, _ := m.Update(tea.KeyMsg{Type: tea.KeyTab})
@@ -51,9 +50,8 @@ func TestUpdate_TabNavigationBackward(t *testing.T) {
 		{Name: "Tab2", Content: "Content 2"},
 	}
 
-	m := NewModel(tabs, "test")
+	m := NewModel(tabs)
 	m.ready = true
-	m.showSplash = false // Disable splash for testing
 	m.activeTab = 0
 
 	// Navigate backward from 0 should wrap to last tab
@@ -68,8 +66,7 @@ func TestUpdate_TabNavigationBackward(t *testing.T) {
  * Tests quit command.
  */
 func TestUpdate_Quit(t *testing.T) {
-	m := NewModel([]Tab{}, "test")
-	m.showSplash = false // Disable splash for testing
+	m := NewModel([]Tab{})
 
 	// Test 'q' key
 	_, cmd := m.Update(tea.KeyMsg{Type: tea.KeyRunes, Runes: []rune{'q'}})
@@ -85,24 +82,46 @@ func TestUpdate_Quit(t *testing.T) {
 }
 
 /**
- * Tests help toggle.
+ * Tests that ? opens and closes the key list, and esc closes it.
  */
 func TestUpdate_HelpToggle(t *testing.T) {
-	m := NewModel([]Tab{}, "test")
-	m.showSplash = false // Disable splash for testing
-	initialHelp := m.showHelp
+	m := NewModel([]Tab{})
 
-	// Toggle help
-	updatedModel, _ := m.Update(tea.KeyMsg{Type: tea.KeyRunes, Runes: []rune{'?'}})
-	m = updatedModel.(Model)
-	if m.showHelp == initialHelp {
-		t.Error("Help should have toggled")
+	press := func(m Model, k tea.KeyMsg) Model {
+		updated, _ := m.Update(k)
+		return updated.(Model)
+	}
+	question := tea.KeyMsg{Type: tea.KeyRunes, Runes: []rune{'?'}}
+
+	m = press(m, question)
+	if !m.helpOpen {
+		t.Fatal("? should open the key list")
+	}
+	m = press(m, question)
+	if m.helpOpen {
+		t.Fatal("? should close the key list")
+	}
+	m = press(press(m, question), tea.KeyMsg{Type: tea.KeyEsc})
+	if m.helpOpen {
+		t.Fatal("esc should close the key list")
+	}
+}
+
+/**
+ * Tests that tab keys do nothing while the key list is open, and q still quits.
+ */
+func TestUpdate_HelpOpenBlocksNavigation(t *testing.T) {
+	m := NewModel([]Tab{{Name: "A"}, {Name: "B"}})
+	m.helpOpen = true
+
+	updated, _ := m.Update(tea.KeyMsg{Type: tea.KeyTab})
+	m = updated.(Model)
+	if m.activeTab != 0 {
+		t.Errorf("Tab should be ignored while the key list is open, activeTab = %d", m.activeTab)
 	}
 
-	// Toggle again
-	updatedModel, _ = m.Update(tea.KeyMsg{Type: tea.KeyRunes, Runes: []rune{'?'}})
-	m = updatedModel.(Model)
-	if m.showHelp != initialHelp {
-		t.Error("Help should have toggled back")
+	_, cmd := m.Update(tea.KeyMsg{Type: tea.KeyRunes, Runes: []rune{'q'}})
+	if cmd == nil {
+		t.Error("q should quit while the key list is open")
 	}
 }

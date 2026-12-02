@@ -1,22 +1,12 @@
-# Welcome! 👋
+# Name
 
-Thanks for SSH-ing into my portfolio. This is a fully interactive terminal experience.
+Adam de Leeuw - Computer Engineering Student @ UBC
 
-## Navigation
+# Description
 
-- **Tab** / **h** / **l** - Navigate between tabs
-- **j** / **k** - Scroll up/down
-- **g** / **G** - Jump to top/bottom
-- **?** - Toggle help bar
-- **q** - Quit
+An interactive portfolio served over SSH, written in Go.
 
-## What's Here
+# Bugs
 
-Explore the tabs above to learn about me, my projects, and future plans.
-
----
-
-**Why SSH?**  
-Because I wanted the portfolio itself to feel like a systems project.
-
-**Note:** Links on other pages are clickable with ctrl + click
+This terminal version and the web page are being rewritten.
+Some of what you read here is out of date.

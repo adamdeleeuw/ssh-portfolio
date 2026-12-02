@@ -14,7 +14,7 @@ A unique SSH-based portfolio with a beautiful TUI interface built with Go, Bubbl
 Instead of a traditional website, this portfolio is accessed via SSH. Visitors connect to an interactive terminal interface with vim-inspired navigation, featuring:
 
 - Tab-based navigation (Welcome, About, Projects, Future Plans)
-- Beautiful TUI with Tokyo Night color scheme
+- Monochrome, man-page style TUI that matches the web page
 - Secure, isolated environment
 - Visitor counter and live statistics (coming soon)
 - Interactive guest book (coming soon)

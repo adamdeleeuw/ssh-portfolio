@@ -1,36 +1,38 @@
-# About Me
+# About
 
-## Who I Am
+I am a computer engineering student at UBC. More interesting
+information is being prepared, but for now, here is a poem.
 
-I am a second-year computer engineering student at the University of British Columbia, with a passion for systems and network programming as well as building developer tools.
+# Ulysses
 
-I am also a tinkerer, and I am always looking for new projects to work on.
+*Alfred, Lord Tennyson, 1842. Lines 44-70.*
 
-## Skills
-
-### Languages
-- **C** - Built a heap memory allocator and an interrupt-driven Tron game that runs on an FPGA
-- **C++** - Used in my DSA course, and for building a multi-threaded HTTP server
-- **Java** - Used in a software construction course and multiple projects
-- **Python** - Used for a tutorial project (Flappy Bird with NEAT)
-
-### Interests
-- Systems and network programming
-- Embedded systems
-- Security
-- Developer tools and CLI/TUI applications
-- Open source contribution (aspiring)
-
-## Background
-
-I do not have the most traditional background in computer engineering. Before university, I planned to study electrical engineering, but changed direction after taking PHYS 158 at UBC during first year. I chose CPEN despite having very limited coding experience beforehand.
-
-Second year was challenging. CPEN 211, CPEN 221, and MATH 220 pushed me hard and made me question whether I was cut out for the program.
-
-I am still here, still learning, and still excited to build. I have learned to focus on steady progress instead of comparison.
-
-Despite school still being demanding, I am excited to keep growing as a computer engineer. I look forward to building projects, contributing to open source, and getting an internship where I can learn from experienced engineers.
-
----
-
-**Currently**: Building a multi-threaded HTTP server in C++.
+```
+   44  There lies the port; the vessel puffs her sail:
+   45  There gloom the dark, broad seas. My mariners,
+       Souls that have toil'd, and wrought, and thought with me—
+       That ever with a frolic welcome took
+       The thunder and the sunshine, and opposed
+       Free hearts, free foreheads—you and I are old;
+   50  Old age hath yet his honour and his toil;
+       Death closes all: but something ere the end,
+       Some work of noble note, may yet be done,
+       Not unbecoming men that strove with Gods.
+       The lights begin to twinkle from the rocks:
+   55  The long day wanes: the slow moon climbs: the deep
+       Moans round with many voices. Come, my friends,
+       'T is not too late to seek a newer world.
+       Push off, and sitting well in order smite
+       The sounding furrows; for my purpose holds
+   60  To sail beyond the sunset, and the baths
+       Of all the western stars, until I die.
+       It may be that the gulfs will wash us down:
+       It may be we shall touch the Happy Isles,
+       And see the great Achilles, whom we knew.
+   65  Tho' much is taken, much abides; and tho'
+       We are not now that strength which in old days
+       Moved earth and heaven, that which we are, we are;
+       One equal temper of heroic hearts,
+       Made weak by time and fate, but strong in will
+   70  To strive, to seek, to find, and not to yield.
+```
